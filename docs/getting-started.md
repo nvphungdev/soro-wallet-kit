@@ -10,6 +10,17 @@ This guide is for contributors working on Soro Wallet Kit locally.
 
 Freighter is optional for most contributor work because the mock wallet is available.
 
+## Remembering Wallet Selection
+
+`useWallet` remembers the last connected adapter id in browser `localStorage` by default. Pass the adapters your app supports so the hook can restore the previous choice after a page refresh:
+
+```tsx
+const adapters = [new FreighterAdapter(), new MockWalletAdapter()]
+const wallet = useWallet({ adapters, autoConnect: true })
+```
+
+The hook guards all storage access, so it is safe during server-side rendering and in browsers where storage is blocked. Use `persistSelection: false` to opt out, or pass a custom `storageKey` when multiple apps share the same origin.
+
 ## Install
 
 ```bash

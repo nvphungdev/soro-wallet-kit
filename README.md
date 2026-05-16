@@ -52,9 +52,10 @@ import {
 } from "soro-wallet-kit";
 
 const freighter = new FreighterAdapter();
+const adapters = [freighter];
 
 export function WalletPanel() {
-  const wallet = useWallet({ adapter: freighter });
+  const wallet = useWallet({ adapters, autoConnect: true });
 
   return (
     <>
@@ -140,7 +141,6 @@ See [docs/roadmap.md](./docs/roadmap.md).
 Near-term priorities include:
 
 - TODO: add more wallet providers
-- TODO: add persistent adapter selection
 - TODO: add advanced transaction signing examples
 - TODO: add Storybook examples
 - TODO: add package publishing workflow
@@ -148,4 +148,3 @@ Near-term priorities include:
 ## License
 
 MIT. See [LICENSE](./LICENSE).
-

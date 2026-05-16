@@ -29,5 +29,8 @@ export interface WalletConnectionState {
 
 export interface UseWalletOptions {
   adapter?: WalletAdapter;
+  adapters?: WalletAdapter[];
   autoConnect?: boolean;
+  persistSelection?: boolean;
+  storageKey?: string;
 }

@@ -24,6 +24,7 @@ The shared `WalletAdapter` interface is the stable contract:
 - normalized errors
 - connect and disconnect commands
 - address copying
+- optional adapter selection persistence through browser storage
 
 The hook does not know Freighter-specific details. It talks only to the adapter interface.
 
@@ -48,4 +49,4 @@ The mock adapter supports deterministic success behavior and configurable failur
 Additional providers should be added by implementing `WalletAdapter`, writing adapter tests, and documenting any provider-specific setup. The hook and UI components should not need provider-specific branching.
 
 TODO: add more wallet providers.
-TODO: add persistent adapter selection.
+Persisted selection stores only the adapter id. Applications still provide concrete adapter instances through `useWallet({ adapters })`, so server-side rendering remains safe and provider-specific behavior stays inside adapters.
